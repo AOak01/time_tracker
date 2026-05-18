@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  project: one
+  hours: 9.99
+  date: 2026-05-18
+  description: MyText
+
+two:
+  project: two
+  hours: 9.99
+  date: 2026-05-18
+  description: MyText
