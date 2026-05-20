@@ -1,0 +1,29 @@
+class ProjectsController <ApplicationController
+  # CRUD databases, Create, Read, Update, Delete. Read (All for overview. Select specific entry for details)
+  # Let users log hours against projects or clients. Show totals by day, week, and project.
+
+  # GET request - list of all projects
+
+  def index
+    @projects = Project.all.includes(:time_entries)
+  end
+
+  # GET request for single project and time entries
+
+  def show
+    @project = Project.find(params[:id])
+    @time_entries = @project.time_entries.order(date :desc)
+    @total_hours = @time_entries.sum(:hours)
+  end
+
+  # create new project
+  def create
+    @project = Project.new
+  end
+
+  # Save created project to database (POST method)
+  def create_project
+    @project = Project.new(project_params)
+    @project.save
+  end
+end

@@ -22,3 +22,9 @@ Things you may want to cover:
 * Deployment instructions
 
 * ...
+
+
+Thank you for watching my demo.
+
+This was a real learning curve for me, as I have only worked with Rails for the "Hello World" task. I've mainly focussed on Python and JavaScript and TypeScript. So learning a language on the fly while working on this project was interesting! Luckily there are plenty of resources out there to help.
+
