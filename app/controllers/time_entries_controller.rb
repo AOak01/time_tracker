@@ -1,23 +1,29 @@
-# This file controls time entries, allows CRUD of time worked on a project.
+class TimeEntriesController < ApplicationController
+  def index
+    @time_entries = TimeEntry.all.includes(:project).order(date: :desc)
+    @total_hours = TimeEntry.sum(:hours)
+  end
 
+  def new
+    @project = Project.find(params[:project_id])
+    @time_entry = TimeEntry.new
+  end
 
-def index
-  @time_entries = TimeEntry.all.includes(:project).order.(date: :desc)
-  @time_entries = hours.TimeEntry.sum(:hours)
-end
+  def create
+    @project = Project.find(params[:project_id])
+    @time_entry = TimeEntry.new(time_entry_params)
+    @time_entry.project = @project
+    @time_entry.save
+  end
 
-def create_time_entry
-  @project = Project.find(params[:project_id])
-  @time_entries = TimeEntry.new
-end
+  def destroy
+    @time_entry = TimeEntry.find(params[:id])
+    @time_entry.destroy
+  end
 
-# save time entry for project (POST method)
-def save_time_entry
-  @project = Project.find(params [ :project_id ])
-  @time_entries = TimeEntry.save
-end
+    private
 
-def delete_time_entry
-  @time_entries = TimeEntry.find(params [ :id ])
-  @time_entries = TimeEntry.destroy
+  def time_entry_params
+    params.require(:time_entry).permit(:hours, :date, :description)
+  end
 end

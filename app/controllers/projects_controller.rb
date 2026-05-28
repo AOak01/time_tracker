@@ -12,18 +12,23 @@ class ProjectsController <ApplicationController
 
   def show
     @project = Project.find(params[:id])
-    @time_entries = @project.time_entries.order(date :desc)
+    @time_entries = @project.time_entries.order(date: :desc)
     @total_hours = @time_entries.sum(:hours)
   end
 
   # create new project
-  def create
+  def new
     @project = Project.new
   end
 
   # Save created project to database (POST method)
-  def create_project
+  def create
     @project = Project.new(project_params)
     @project.save
+  end
+
+  def destroy
+    @project = Project.find(params[:id])
+    @project = Project.destroy
   end
 end

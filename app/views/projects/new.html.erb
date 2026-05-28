@@ -1,0 +1,15 @@
+<h1> Please fill in details of new project </h1>
+
+<%= form_with model: [@project] do |form| %>
+
+    <%= form.label :name, "Project Name" %>
+    <%= form.text_field :name %>
+
+    <%= form.label :client, "Client Name" %>
+    <%= form.text_field :client %>
+
+
+    <%= form.submit "Create Project" %>
+<% end %>
+
+<%= link_to "Home", projects_path %>

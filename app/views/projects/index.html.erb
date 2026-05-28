@@ -3,12 +3,13 @@
 Here is where the whole project list will be displayed.
 
 The intention is to add a link to make this individual project open a new page and show the hours/days/weeks worked
-with the project name, client, and brief description of the project.
+with the project name, client, and description of work completed.
 
 <h1>Project List</h1>
 <p>Here is where the whole project list will be displayed.</p>
 
 <% @projects.each do |project| %>
     <h2><%= project.name %></h2>
+    <%= link_to project.name, project %>
     <p>Total hours: <%= project.time_entries.sum(:hours) %></p>
 <% end %>
