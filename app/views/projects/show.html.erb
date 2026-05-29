@@ -1,0 +1,21 @@
+<h2><%= @project.name %></h2>
+<p><%= @project.client%></p>
+
+<% @time_entries.each do |entry| %>
+
+<p><%= entry.hours %> hours worked on <%= entry.date.strftime("%d/%m/%Y") %> — <%= entry.description %> <%= link_to "Delete Entry", project_time_entry_path(@project, entry), data: { turbo_method: :delete } %></p>
+<% end %>
+
+<% @hours_by_week.each do |week, entries| %>
+<p>Total hours: <%= entries.sum { |entry| entry.hours } %> in week <%= week %></p>
+<% end %>
+<% @hours_by_day.each do |day, week, entries| %>
+<p>Total hours: <%= entries.sum { |entry| entry.hours } %> on <%= day %> of <%= week %> </p>
+<% end %>
+
+<div>
+<%= link_to "Add Hours", new_project_time_entry_path(@project) %>
+</div>
+<div>
+<%= link_to "Home", projects_path %>
+</div>
