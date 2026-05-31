@@ -1,0 +1,11 @@
+<h1> Please edit project </h1>
+
+<%= form_with model: [@project] do |form| %>
+    <%= form.label :name, "Project Name" %>
+    <%= form.text_field :name %>
+    <%= form.label :client, "Client Name" %>
+    <%= form.text_field :client %>
+    <%= form.submit "Edit Project" %>
+<% end %>
+
+<%= link_to "Home", projects_path %>

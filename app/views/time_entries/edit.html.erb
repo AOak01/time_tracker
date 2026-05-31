@@ -1,0 +1,8 @@
+<h2>Edit Time Entry</h2>
+
+<%= form_with model: [@project, @time_entry] do |form| %>
+    <%= form.date_field :date %>
+    <%= form.number_field :hours %>
+    <%= form.text_field :description %>
+    <%= form.submit "Update Entry" %>
+<% end %>

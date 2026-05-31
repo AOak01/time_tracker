@@ -1,15 +1,16 @@
-<h1> Project List </h1>
-
-Here is where the whole project list will be displayed.
-
-The intention is to add a link to make this individual project open a new page and show the hours/days/weeks worked
-with the project name, client, and description of work completed.
-
 <h1>Project List</h1>
-<p>Here is where the whole project list will be displayed.</p>
+<p>Please click on a project below to get further details.</p>
+<h3>
+<%= link_to "Create Project", new_project_path%>
+</h3>
 
 <% @projects.each do |project| %>
-    <h2><%= project.name %></h2>
+    <div style="display: flex; gap:10px; align-items: center"><h2><%= project.name %></h2> <h3> Client: </h3> <h2> <%= project.client %></h2> <h4><%= link_to "Edit Project", edit_project_path(project) %>  or <%= link_to "Delete Project", project_path(project), data: { turbo_method: :delete } %> </h4> </div>
     <%= link_to project.name, project %>
     <p>Total hours: <%= project.time_entries.sum(:hours) %></p>
+<% end %>
+    <h2> Summary of hours worked by Client: </h2>
+    <% @client_name.each do |client, projects| %>
+    <h2><%= client %></h2>
+    <p>Hours worked: <%= projects.sum { |project| project.time_entries.sum(:hours) } %></p>
 <% end %>

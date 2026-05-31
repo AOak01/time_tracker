@@ -6,6 +6,7 @@ class ProjectsController <ApplicationController
 
   def index
     @projects = Project.all.includes(:time_entries)
+    @client_name = @projects.group_by { |project| project.client }
   end
 
   # GET request for single project and time entries
@@ -15,7 +16,6 @@ class ProjectsController <ApplicationController
     @time_entries = @project.time_entries.order(date: :desc)
     @total_hours = @time_entries.sum(:hours)
     @hours_by_week = @time_entries.group_by { |entry| entry.date.strftime("%W") }
-    @hours_by_day = @time_entries.group_by { |entry| entry.date.strftime("%A") }
   end
 
   # create new project
@@ -29,8 +29,22 @@ class ProjectsController <ApplicationController
     @project.save
   end
 
+  def edit
+    @project = Project.find(params[:id])
+  end
+
+  def update
+    @project = Project.find(params[:id])
+    if @project.update(project_params)
+      redirect_to project_path(@project)
+    else
+      render :edit
+    end
+  end
+
   def destroy
     @project = Project.find(params[:id])
-    @project = Project.destroy
+    @project.destroy
+    redirect_to projects_path(@project)
   end
 end
