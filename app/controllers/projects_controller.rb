@@ -45,6 +45,12 @@ class ProjectsController <ApplicationController
   def destroy
     @project = Project.find(params[:id])
     @project.destroy
-    redirect_to projects_path(@project)
+    redirect_to projects_path
   end
 end
+
+  private
+
+  def project_params
+    params.require(:project).permit(:name, :client)
+  end
