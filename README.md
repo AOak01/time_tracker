@@ -41,7 +41,7 @@ Nice to have/going forward!
 
 There are quite a few "Nice to haves" I have with this project.
 
-Having spend most of my time working on the backend and syntax debugging, I had no time to focus on my frontend. As it stands the page is functional not fashionable! I would like to add some CSS (probably using Tailwind as I'm familiar with the framework as my last 2 projects have been using it).
+Having spend most of my time working on the backend and syntax debugging, I had little time to focus on my frontend. As it stands the page is functional not fashionable! I would like to add some CSS (probably using Tailwind as I'm familiar with the framework as my last 2 projects have been using it).
 
 Although the brief did state users, I decided early on to focus on getting the core functionality of the Time Tracker working and then if I had time to add User Log in with password salting and hashing.
 The brief does state logging hours against a project or company, currently hours can only be logged against a project, but are displayed as a summary of hours against a company too. I would add further functionality for this feature.
