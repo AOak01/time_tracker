@@ -10,10 +10,8 @@
     <p>Total hours: <%= project.time_entries.sum(:hours) %></p>
     </div>
 <% end %>
-    <h2> Summary of hours worked by Client: </h2>
+    <h2> Client hours: </h2>
     <% @client_name.each do |client, projects| %>
-    <h2><%= client %></h2>
-    <div style= "margin-left: 20px">
-    <p>Hours worked: <%= projects.sum { |project| project.time_entries.sum(:hours) } %></p>
-    </div>
+    <h2 style= "margin-left: 20px"><%= client %></h2>
+    <p style= "margin-left: 40px">Hours worked: <%= projects.sum { |project| project.time_entries.sum(:hours) } %></p>
 <% end %>
