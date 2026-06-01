@@ -26,7 +26,11 @@ class ProjectsController <ApplicationController
   # Save created project to database (POST method)
   def create
     @project = Project.new(project_params)
-    @project.save
+    if @project.save
+      redirect_to project_path(@project)
+    else
+      render :new
+    end
   end
 
   def edit

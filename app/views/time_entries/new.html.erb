@@ -2,7 +2,7 @@
 
 <%= form_with model: [@project, @time_entry] do |form| %>
     <%= form.label :date, "Date" %>
-    <%= form.text_field :date %>
+    <%= form.text_field :date, placeholder: "DD/MM/YYYY" %>
 
     <%= form.label :hours, "Hours Worked" %>
     <%= form.number_field :hours %>
@@ -11,6 +11,7 @@
     <%= form.text_field :description %>
 
     <%= form.submit "Complete Entry" %>
+
 <% end %>
 
 <%= link_to "Home", projects_path %>

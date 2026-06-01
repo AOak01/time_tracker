@@ -1,22 +1,23 @@
-<h2><%= @project.name %></h2>
-<div>
-    <%= link_to "Add Hours", new_project_time_entry_path(@project) %>
-</div>
+<h2 style="text-align: center;"><%= @project.name %></h2>
 <div>
     <%= link_to "Home", projects_path %>
 </div>
-<p>Client: <%= @project.client%></p>
+<div>
+    <%= link_to "Add Hours", new_project_time_entry_path(@project) %>
+</div>
+<p style="font-weight: bold;">Client: <%= @project.client %></p>
 
     <% @time_entries.each do |entry| %>
-
     <p><%= entry.hours %> hours worked on <%= entry.date.strftime("%d/%m/%Y") %> — <%= entry.description %> <%= link_to "Edit Entry", edit_project_time_entry_path(@project, entry) %> or <%= link_to "Delete Entry", project_time_entry_path(@project, entry), data: { turbo_method: :delete } %></p>
 <% end %>
 
+<p>Hours worked per week. (Week number based on Week of Year)</p>
 <% @hours_by_week.each do |week, entries| %>
-        <p>Total hours: <%= entries.sum { |entry| entry.hours } %> in Week: <%= week %>
+        <p>Total hours: <%= entries.sum { |entry| entry.hours } %> in Week: <%= week %></p>
 
         <% hours_by_day = entries.group_by { |entry| entry.date.strftime("%A") }%>
         <% hours_by_day.each do |day, entries| %>
-        <p>Total hours: <%= entries.sum { |entry| entry.hours } %> on <%= day %></p>
-    <% end %>
+        <p style="margin-left: 20px"> Total hours: <%= entries.sum { |entry| entry.hours } %> on <%= day %></p>
+    <%end%>
 <% end %>
+

@@ -1,16 +1,19 @@
-<h1>Project List</h1>
+<h1 style="text-align: center;">Project List</h1>
 <p>Please click on a project below to get further details.</p>
 <h3>
 <%= link_to "Create Project", new_project_path%>
 </h3>
 
 <% @projects.each do |project| %>
-    <div style="display: flex; gap:10px; align-items: center"><h2><%= project.name %></h2> <h3> Client: </h3> <h2> <%= project.client %></h2> <h4><%= link_to "Edit Project", edit_project_path(project) %>  or <%= link_to "Delete Project", project_path(project), data: { turbo_method: :delete } %> </h4> </div>
-    <%= link_to project.name, project %>
+    <div style="display: flex; gap:10px; align-items: center"><h2><%= link_to project.name, project %></h2> <h3> Client: </h3> <h2> <%= project.client %></h2> <h4><%= link_to "Edit Project", edit_project_path(project) %>  or <%= link_to "Delete Project", project_path(project), data: { turbo_method: :delete } %> </h4> </div>
+    <div style= "margin-left: 20px">
     <p>Total hours: <%= project.time_entries.sum(:hours) %></p>
+    </div>
 <% end %>
     <h2> Summary of hours worked by Client: </h2>
     <% @client_name.each do |client, projects| %>
     <h2><%= client %></h2>
+    <div style= "margin-left: 20px">
     <p>Hours worked: <%= projects.sum { |project| project.time_entries.sum(:hours) } %></p>
+    </div>
 <% end %>
